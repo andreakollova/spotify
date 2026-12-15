@@ -377,7 +377,7 @@ export default function App() {
           color: 'rgba(255,255,255,0.12)',
           marginBottom: '8px',
         }}>
-          our playlists
+          nase playlisty
         </div>
         <h1 style={{
           fontSize: 'clamp(28px, 5vw, 48px)',
@@ -386,7 +386,7 @@ export default function App() {
           letterSpacing: '-0.03em',
           lineHeight: 1,
         }}>
-          drag & play
+          drag &amp; play
         </h1>
       </motion.div>
 
