@@ -239,8 +239,9 @@ function FloatingPlaylistCard({
           style={{
             width: card.width < 220 ? '56px' : '64px',
             height: card.width < 220 ? '56px' : '64px',
-            borderRadius: '16px',
+            borderRadius: '10px',
             objectFit: 'cover',
+            marginBottom: '16px',
           }}
         />
 
