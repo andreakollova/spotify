@@ -9,12 +9,12 @@ export interface Playlist {
 
 export const playlists: Playlist[] = [
   {
-    id: 'love',
-    name: 'Love on Repeat',
-    subtitle: 'Romantické a akustické pesničky, ktoré mi pripomínajú teba a nás dve.',
-    image: '/love.png',
-    color: '#ffffff',
-    spotifyUrl: 'https://open.spotify.com/playlist/1cnoaJJEmChGl49Yr75wN0',
+    id: 'hits',
+    name: 'Our Favourite Hits',
+    subtitle: 'Naše obľúbené pecky do auta, pri varení aj pri spontánnych tanečkoch.',
+    image: '/hits.png',
+    color: '#1DB954',
+    spotifyUrl: 'https://open.spotify.com/playlist/2kCJmZ9GGLOqzR5st8qB5L',
   },
   {
     id: 'badass',
@@ -25,12 +25,12 @@ export const playlists: Playlist[] = [
     spotifyUrl: 'https://open.spotify.com/playlist/436FNc9PTyXPVdLbyGUrKC',
   },
   {
-    id: 'hits',
-    name: 'Our Favourite Hits',
-    subtitle: 'Naše obľúbené pecky do auta, pri varení aj pri spontánnych tanečkoch.',
-    image: '/hits.png',
-    color: '#1DB954',
-    spotifyUrl: 'https://open.spotify.com/playlist/2kCJmZ9GGLOqzR5st8qB5L',
+    id: 'love',
+    name: 'Love on Repeat',
+    subtitle: 'Romantické a akustické pesničky, ktoré mi pripomínajú teba a nás dve.',
+    image: '/love.png',
+    color: '#ffffff',
+    spotifyUrl: 'https://open.spotify.com/playlist/1cnoaJJEmChGl49Yr75wN0',
   },
   {
     id: 'bedroom',

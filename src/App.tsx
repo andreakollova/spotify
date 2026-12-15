@@ -228,8 +228,9 @@ function FloatingPlaylistCard({
         display: 'flex',
         flexDirection: 'column',
         justifyContent: 'space-between',
-        padding: card.width < 220 ? '24px' : '32px',
+        padding: card.width < 220 ? '20px' : '28px',
         pointerEvents: 'none',
+        overflow: 'hidden',
       }}>
         {/* Cover photo thumbnail */}
         <img
@@ -237,11 +238,11 @@ function FloatingPlaylistCard({
           alt={card.pl.name}
           draggable={false}
           style={{
-            width: card.width < 220 ? '56px' : '64px',
-            height: card.width < 220 ? '56px' : '64px',
+            width: card.width < 220 ? '48px' : '56px',
+            height: card.width < 220 ? '48px' : '56px',
             borderRadius: '10px',
             objectFit: 'cover',
-            marginBottom: '16px',
+            flexShrink: 0,
           }}
         />
 
