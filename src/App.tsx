@@ -30,11 +30,12 @@ function initCards(): FloatingCard[] {
   const pad = 40;
 
   // Position cards in a scattered layout
+  // hits, badass, love, bedroom
   const positions = [
-    { x: vw * 0.15, y: vh * 0.18 },
+    { x: vw * 0.5, y: vh * 0.52 },
     { x: vw * 0.55, y: vh * 0.12 },
     { x: vw * 0.1, y: vh * 0.55 },
-    { x: vw * 0.5, y: vh * 0.52 },
+    { x: vw * 0.15, y: vh * 0.18 },
   ];
 
   return playlists.map((pl, i) => {
