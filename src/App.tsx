@@ -65,67 +65,67 @@ function SpotifyIcon({ size = 20 }: { size?: number }) {
 function FloatingPlaylistCard({
   card,
   index,
+  onBringToFront,
+  zIndex,
   onOpen,
 }: {
   card: FloatingCard;
   index: number;
+  onBringToFront: (id: string) => void;
+  zIndex: number;
   onOpen: (pl: Playlist) => void;
 }) {
+  const posRef = useRef({ cx: card.x, cy: card.y, cr: card.rotation, cvx: card.vx, cvy: card.vy, cvr: card.vr });
+  const isDragging = useRef(false);
+  const dragStart = useRef({ px: 0, py: 0, cx: 0, cy: 0 });
+  const cardRef = useRef<HTMLDivElement>(null);
+
   const x = useMotionValue(card.x);
   const y = useMotionValue(card.y);
   const rotate = useMotionValue(card.rotation);
 
-  const springX = useSpring(x, { stiffness: 30, damping: 20, mass: 2 });
-  const springY = useSpring(y, { stiffness: 30, damping: 20, mass: 2 });
-  const springRotate = useSpring(rotate, { stiffness: 20, damping: 15 });
+  const glowOpacity = useTransform(y, [0, window.innerHeight], [0.2, 0.08]);
 
-  // Gentle background glow that follows card
-  const glowOpacity = useTransform(springY, [0, window.innerHeight], [0.2, 0.08]);
-
+  // Drift animation
   useEffect(() => {
     let animFrame: number;
-    let cx = card.x;
-    let cy = card.y;
-    let cr = card.rotation;
-    let cvx = card.vx;
-    let cvy = card.vy;
-    let cvr = card.vr;
+    const p = posRef.current;
     const pad = 20;
 
     const drift = () => {
-      // Slight random force
-      cvx += (Math.random() - 0.5) * 0.015;
-      cvy += (Math.random() - 0.5) * 0.015;
-      cvr += (Math.random() - 0.5) * 0.003;
+      if (isDragging.current) {
+        animFrame = requestAnimationFrame(drift);
+        return;
+      }
 
-      // Damping
-      cvx *= 0.998;
-      cvy *= 0.998;
-      cvr *= 0.995;
+      p.cvx += (Math.random() - 0.5) * 0.015;
+      p.cvy += (Math.random() - 0.5) * 0.015;
+      p.cvr += (Math.random() - 0.5) * 0.003;
 
-      // Clamp velocity
+      p.cvx *= 0.998;
+      p.cvy *= 0.998;
+      p.cvr *= 0.995;
+
       const maxV = 0.6;
-      cvx = Math.max(-maxV, Math.min(maxV, cvx));
-      cvy = Math.max(-maxV, Math.min(maxV, cvy));
+      p.cvx = Math.max(-maxV, Math.min(maxV, p.cvx));
+      p.cvy = Math.max(-maxV, Math.min(maxV, p.cvy));
 
-      cx += cvx;
-      cy += cvy;
-      cr += cvr;
+      p.cx += p.cvx;
+      p.cy += p.cvy;
+      p.cr += p.cvr;
 
-      // Bounce off edges
       const vw = window.innerWidth;
       const vh = window.innerHeight;
-      if (cx < pad) { cx = pad; cvx = Math.abs(cvx) * 0.5; }
-      if (cx > vw - card.width - pad) { cx = vw - card.width - pad; cvx = -Math.abs(cvx) * 0.5; }
-      if (cy < pad) { cy = pad; cvy = Math.abs(cvy) * 0.5; }
-      if (cy > vh - card.height - pad) { cy = vh - card.height - pad; cvy = -Math.abs(cvy) * 0.5; }
+      if (p.cx < pad) { p.cx = pad; p.cvx = Math.abs(p.cvx) * 0.5; }
+      if (p.cx > vw - card.width - pad) { p.cx = vw - card.width - pad; p.cvx = -Math.abs(p.cvx) * 0.5; }
+      if (p.cy < pad) { p.cy = pad; p.cvy = Math.abs(p.cvy) * 0.5; }
+      if (p.cy > vh - card.height - pad) { p.cy = vh - card.height - pad; p.cvy = -Math.abs(p.cvy) * 0.5; }
 
-      // Clamp rotation
-      cr = Math.max(-12, Math.min(12, cr));
+      p.cr = Math.max(-12, Math.min(12, p.cr));
 
-      x.set(cx);
-      y.set(cy);
-      rotate.set(cr);
+      x.set(p.cx);
+      y.set(p.cy);
+      rotate.set(p.cr);
 
       animFrame = requestAnimationFrame(drift);
     };
@@ -134,27 +134,69 @@ function FloatingPlaylistCard({
     return () => cancelAnimationFrame(animFrame);
   }, []);
 
+  // Manual pointer drag
+  useEffect(() => {
+    const el = cardRef.current;
+    if (!el) return;
+
+    const onPointerDown = (e: PointerEvent) => {
+      // Don't drag if clicking the spotify button
+      if ((e.target as HTMLElement).closest('a')) return;
+
+      isDragging.current = true;
+      dragStart.current = { px: e.clientX, py: e.clientY, cx: posRef.current.cx, cy: posRef.current.cy };
+      el.setPointerCapture(e.pointerId);
+      onBringToFront(card.pl.id);
+      e.preventDefault();
+    };
+
+    const onPointerMove = (e: PointerEvent) => {
+      if (!isDragging.current) return;
+      const dx = e.clientX - dragStart.current.px;
+      const dy = e.clientY - dragStart.current.py;
+      const p = posRef.current;
+      p.cx = dragStart.current.cx + dx;
+      p.cy = dragStart.current.cy + dy;
+      x.set(p.cx);
+      y.set(p.cy);
+    };
+
+    const onPointerUp = () => {
+      if (!isDragging.current) return;
+      isDragging.current = false;
+      // Reset velocity so it doesn't jump
+      posRef.current.cvx = 0;
+      posRef.current.cvy = 0;
+    };
+
+    el.addEventListener('pointerdown', onPointerDown);
+    el.addEventListener('pointermove', onPointerMove);
+    el.addEventListener('pointerup', onPointerUp);
+    el.addEventListener('pointercancel', onPointerUp);
+
+    return () => {
+      el.removeEventListener('pointerdown', onPointerDown);
+      el.removeEventListener('pointermove', onPointerMove);
+      el.removeEventListener('pointerup', onPointerUp);
+      el.removeEventListener('pointercancel', onPointerUp);
+    };
+  }, []);
+
   return (
     <motion.div
+      ref={cardRef}
       className="playlist-card"
       style={{
-        x: springX,
-        y: springY,
-        rotate: springRotate,
+        x,
+        y,
+        rotate,
         width: card.width,
         height: card.height,
-        zIndex: 10 + index,
+        zIndex,
         background: `linear-gradient(135deg, ${card.pl.color}12 0%, rgba(255,255,255,0.03) 100%)`,
+        touchAction: 'none',
       }}
-      whileHover={{ scale: 1.05, zIndex: 50 }}
-      whileTap={{ scale: 0.97 }}
-      drag
-      dragMomentum={false}
-      onDragEnd={(_e, info) => {
-        x.set(info.point.x - card.width / 2);
-        y.set(info.point.y - card.height / 2);
-      }}
-      onClick={() => onOpen(card.pl)}
+      whileHover={{ scale: 1.05 }}
       initial={{ opacity: 0, scale: 0.8 }}
       animate={{ opacity: 1, scale: 1 }}
       transition={{ delay: index * 0.15, duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
@@ -172,17 +214,43 @@ function FloatingPlaylistCard({
         }}
       />
 
+      {/* Cover image */}
+      <div style={{
+        position: 'absolute',
+        inset: 0,
+        borderRadius: '24px',
+        overflow: 'hidden',
+        pointerEvents: 'none',
+      }}>
+        <img
+          src={card.pl.image}
+          alt={card.pl.name}
+          draggable={false}
+          style={{
+            width: '100%',
+            height: '100%',
+            objectFit: 'cover',
+            opacity: 0.35,
+          }}
+        />
+        {/* Gradient overlay for text readability */}
+        <div style={{
+          position: 'absolute',
+          inset: 0,
+          background: 'linear-gradient(to top, rgba(0,0,0,0.85) 0%, rgba(0,0,0,0.2) 50%, rgba(0,0,0,0.1) 100%)',
+        }} />
+      </div>
+
       <div style={{
         height: '100%',
         display: 'flex',
         flexDirection: 'column',
-        justifyContent: 'space-between',
+        justifyContent: 'flex-end',
         padding: card.width < 220 ? '24px' : '32px',
+        pointerEvents: 'none',
+        position: 'relative',
+        zIndex: 1,
       }}>
-        {/* Emoji */}
-        <div style={{ fontSize: card.width < 220 ? '40px' : '52px', lineHeight: 1 }}>
-          {card.pl.emoji}
-        </div>
 
         {/* Text */}
         <div>
@@ -205,22 +273,37 @@ function FloatingPlaylistCard({
             {card.pl.subtitle}
           </p>
 
-          {/* Spotify badge */}
-          <div style={{
-            display: 'inline-flex',
-            alignItems: 'center',
-            gap: '8px',
-            padding: '8px 14px',
-            borderRadius: '100px',
-            background: 'rgba(255,255,255,0.06)',
-            color: card.pl.color,
-            fontSize: '12px',
-            fontWeight: 600,
-            letterSpacing: '0.02em',
-          }}>
+          {/* Spotify button - only this opens the link */}
+          <a
+            href={card.pl.spotifyUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            onClick={(e) => {
+              e.stopPropagation();
+              onOpen(card.pl);
+            }}
+            style={{
+              display: 'inline-flex',
+              alignItems: 'center',
+              gap: '8px',
+              padding: '8px 14px',
+              borderRadius: '100px',
+              background: 'rgba(255,255,255,0.06)',
+              color: card.pl.color,
+              fontSize: '12px',
+              fontWeight: 600,
+              letterSpacing: '0.02em',
+              textDecoration: 'none',
+              pointerEvents: 'auto',
+              cursor: 'pointer',
+              transition: 'background 0.2s',
+            }}
+            onMouseEnter={(e) => e.currentTarget.style.background = 'rgba(255,255,255,0.12)'}
+            onMouseLeave={(e) => e.currentTarget.style.background = 'rgba(255,255,255,0.06)'}
+          >
             <SpotifyIcon size={16} />
             Play on Spotify
-          </div>
+          </a>
         </div>
       </div>
     </motion.div>
@@ -246,9 +329,18 @@ function CursorGlow() {
 
 export default function App() {
   const [cards] = useState(initCards);
+  // Track z-index order: last item in array = top layer
+  const [zOrder, setZOrder] = useState(() => playlists.map(p => p.id));
 
-  const openSpotify = useCallback((pl: Playlist) => {
-    window.open(pl.spotifyUrl, '_blank', 'noopener,noreferrer');
+  const bringToFront = useCallback((id: string) => {
+    setZOrder(prev => {
+      if (prev[prev.length - 1] === id) return prev;
+      return [...prev.filter(pid => pid !== id), id];
+    });
+  }, []);
+
+  const openSpotify = useCallback((_pl: Playlist) => {
+    // link handled by <a> tag directly
   }, []);
 
   return (
@@ -311,13 +403,20 @@ export default function App() {
           letterSpacing: '-0.03em',
           lineHeight: 1,
         }}>
-          tap to play
+          drag & play
         </h1>
       </motion.div>
 
       {/* Floating cards */}
       {cards.map((card, i) => (
-        <FloatingPlaylistCard key={card.pl.id} card={card} index={i} onOpen={openSpotify} />
+        <FloatingPlaylistCard
+          key={card.pl.id}
+          card={card}
+          index={i}
+          zIndex={10 + zOrder.indexOf(card.pl.id)}
+          onBringToFront={bringToFront}
+          onOpen={openSpotify}
+        />
       ))}
 
       {/* Bottom signature */}
