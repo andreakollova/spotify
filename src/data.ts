@@ -1,98 +1,43 @@
-export interface Song {
-  title: string;
-  artist: string;
-  reason: string;
-}
-
 export interface Playlist {
   id: string;
   name: string;
   subtitle: string;
   emoji: string;
   color: string;
-  spotifyUrl: string; // doplníš neskôr
-  songs: Song[];
+  spotifyUrl: string;
 }
 
 export const playlists: Playlist[] = [
   {
-    id: 'us',
-    name: 'Naše pesničky',
-    subtitle: 'Pesničky, ktoré sú len naše',
-    emoji: '💕',
-    color: '#E8456B',
-    spotifyUrl: '',
-    songs: [
-      { title: 'Doplň pesničku', artist: 'Doplň interpreta', reason: 'Doplň dôvod, prečo ti ju pripomína.' },
-      { title: 'Doplň pesničku', artist: 'Doplň interpreta', reason: 'Doplň dôvod.' },
-      { title: 'Doplň pesničku', artist: 'Doplň interpreta', reason: 'Doplň dôvod.' },
-      { title: 'Doplň pesničku', artist: 'Doplň interpreta', reason: 'Doplň dôvod.' },
-      { title: 'Doplň pesničku', artist: 'Doplň interpreta', reason: 'Doplň dôvod.' },
-      { title: 'Doplň pesničku', artist: 'Doplň interpreta', reason: 'Doplň dôvod.' },
-      { title: 'Doplň pesničku', artist: 'Doplň interpreta', reason: 'Doplň dôvod.' },
-      { title: 'Doplň pesničku', artist: 'Doplň interpreta', reason: 'Doplň dôvod.' },
-      { title: 'Doplň pesničku', artist: 'Doplň interpreta', reason: 'Doplň dôvod.' },
-      { title: 'Doplň pesničku', artist: 'Doplň interpreta', reason: 'Doplň dôvod.' },
-    ],
+    id: 'love',
+    name: 'Love on Repeat',
+    subtitle: 'Romanticke a akusticke pesnicky, ktore mi pripominaju teba a nas dve.',
+    emoji: '♥',
+    color: '#EC4899',
+    spotifyUrl: 'https://open.spotify.com/playlist/1cnoaJJEmChGl49Yr75wN0',
   },
   {
-    id: 'road',
-    name: 'Na cestu',
-    subtitle: 'Keď ideme spolu autom',
-    emoji: '🚗',
+    id: 'badass',
+    name: 'Badass Energy',
+    subtitle: 'Na cvicenie, beh alebo na dni, ked potrebujes poriadnu davku energie.',
+    emoji: '🔥',
+    color: '#F97316',
+    spotifyUrl: 'https://open.spotify.com/playlist/436FNc9PTyXPVdLbyGUrKC',
+  },
+  {
+    id: 'hits',
+    name: 'Our Favourite Hits',
+    subtitle: 'Nase oblubene pecky do auta, pri vareni aj pri spontannych taneckoch.',
+    emoji: '🎵',
     color: '#1DB954',
-    spotifyUrl: '',
-    songs: [
-      { title: 'Doplň pesničku', artist: 'Doplň interpreta', reason: 'Doplň dôvod.' },
-      { title: 'Doplň pesničku', artist: 'Doplň interpreta', reason: 'Doplň dôvod.' },
-      { title: 'Doplň pesničku', artist: 'Doplň interpreta', reason: 'Doplň dôvod.' },
-      { title: 'Doplň pesničku', artist: 'Doplň interpreta', reason: 'Doplň dôvod.' },
-      { title: 'Doplň pesničku', artist: 'Doplň interpreta', reason: 'Doplň dôvod.' },
-      { title: 'Doplň pesničku', artist: 'Doplň interpreta', reason: 'Doplň dôvod.' },
-      { title: 'Doplň pesničku', artist: 'Doplň interpreta', reason: 'Doplň dôvod.' },
-      { title: 'Doplň pesničku', artist: 'Doplň interpreta', reason: 'Doplň dôvod.' },
-      { title: 'Doplň pesničku', artist: 'Doplň interpreta', reason: 'Doplň dôvod.' },
-      { title: 'Doplň pesničku', artist: 'Doplň interpreta', reason: 'Doplň dôvod.' },
-    ],
+    spotifyUrl: 'https://open.spotify.com/playlist/2kCJmZ9GGLOqzR5st8qB5L',
   },
   {
-    id: 'mood',
-    name: 'Nálada na večer',
-    subtitle: 'Na spoločný večer doma',
-    emoji: '🕯️',
-    color: '#C5A46D',
-    spotifyUrl: '',
-    songs: [
-      { title: 'Doplň pesničku', artist: 'Doplň interpreta', reason: 'Doplň dôvod.' },
-      { title: 'Doplň pesničku', artist: 'Doplň interpreta', reason: 'Doplň dôvod.' },
-      { title: 'Doplň pesničku', artist: 'Doplň interpreta', reason: 'Doplň dôvod.' },
-      { title: 'Doplň pesničku', artist: 'Doplň interpreta', reason: 'Doplň dôvod.' },
-      { title: 'Doplň pesničku', artist: 'Doplň interpreta', reason: 'Doplň dôvod.' },
-      { title: 'Doplň pesničku', artist: 'Doplň interpreta', reason: 'Doplň dôvod.' },
-      { title: 'Doplň pesničku', artist: 'Doplň interpreta', reason: 'Doplň dôvod.' },
-      { title: 'Doplň pesničku', artist: 'Doplň interpreta', reason: 'Doplň dôvod.' },
-      { title: 'Doplň pesničku', artist: 'Doplň interpreta', reason: 'Doplň dôvod.' },
-      { title: 'Doplň pesničku', artist: 'Doplň interpreta', reason: 'Doplň dôvod.' },
-    ],
-  },
-  {
-    id: 'missing',
-    name: 'Keď mi chýbaš',
-    subtitle: 'Pesničky na smutné chvíle',
-    emoji: '💫',
-    color: '#7C6FAB',
-    spotifyUrl: '',
-    songs: [
-      { title: 'Doplň pesničku', artist: 'Doplň interpreta', reason: 'Doplň dôvod.' },
-      { title: 'Doplň pesničku', artist: 'Doplň interpreta', reason: 'Doplň dôvod.' },
-      { title: 'Doplň pesničku', artist: 'Doplň interpreta', reason: 'Doplň dôvod.' },
-      { title: 'Doplň pesničku', artist: 'Doplň interpreta', reason: 'Doplň dôvod.' },
-      { title: 'Doplň pesničku', artist: 'Doplň interpreta', reason: 'Doplň dôvod.' },
-      { title: 'Doplň pesničku', artist: 'Doplň interpreta', reason: 'Doplň dôvod.' },
-      { title: 'Doplň pesničku', artist: 'Doplň interpreta', reason: 'Doplň dôvod.' },
-      { title: 'Doplň pesničku', artist: 'Doplň interpreta', reason: 'Doplň dôvod.' },
-      { title: 'Doplň pesničku', artist: 'Doplň interpreta', reason: 'Doplň dôvod.' },
-      { title: 'Doplň pesničku', artist: 'Doplň interpreta', reason: 'Doplň dôvod.' },
-    ],
+    id: 'bedroom',
+    name: 'Bedroom Vibes',
+    subtitle: 'Na nase spolocne vecery, bozkavanie a trochu nezbednejsie chvile.',
+    emoji: '🌙',
+    color: '#8B5CF6',
+    spotifyUrl: 'https://open.spotify.com/playlist/72oHOEjStzC8FuqF5QJKba',
   },
 ];
