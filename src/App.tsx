@@ -325,7 +325,7 @@ function CursorGlow() {
 export default function App() {
   const [cards] = useState(initCards);
   // Track z-index order: last item in array = top layer
-  const [zOrder, setZOrder] = useState(() => playlists.map(p => p.id));
+  const [zOrder, setZOrder] = useState(() => ['love', 'bedroom', 'hits', 'badass']);
 
   const bringToFront = useCallback((id: string) => {
     setZOrder(prev => {
