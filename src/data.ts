@@ -13,7 +13,7 @@ export const playlists: Playlist[] = [
     name: 'Love on Repeat',
     subtitle: 'Romantické a akustické pesničky, ktoré mi pripomínajú teba a nás dve.',
     image: '/love.png',
-    color: '#EC4899',
+    color: '#ffffff',
     spotifyUrl: 'https://open.spotify.com/playlist/1cnoaJJEmChGl49Yr75wN0',
   },
   {
@@ -37,7 +37,7 @@ export const playlists: Playlist[] = [
     name: 'Bedroom Vibes',
     subtitle: 'Na naše spoločné večery, bozkávanie a trochu nezbednejšie chvíle.',
     image: '/bedroom.png',
-    color: '#8B5CF6',
+    color: '#E53E3E',
     spotifyUrl: 'https://open.spotify.com/playlist/72oHOEjStzC8FuqF5QJKba',
   },
 ];
