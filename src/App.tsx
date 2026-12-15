@@ -78,6 +78,7 @@ function FloatingPlaylistCard({
   const posRef = useRef({ cx: card.x, cy: card.y, cr: card.rotation, cvx: card.vx, cvy: card.vy, cvr: card.vr });
   const isDragging = useRef(false);
   const dragStart = useRef({ px: 0, py: 0, cx: 0, cy: 0 });
+  const lastPointer = useRef({ x: 0, y: 0, t: 0 });
   const cardRef = useRef<HTMLDivElement>(null);
 
   const x = useMotionValue(card.x);
@@ -102,8 +103,8 @@ function FloatingPlaylistCard({
       p.cvy += (Math.random() - 0.5) * 0.015;
       p.cvr += (Math.random() - 0.5) * 0.003;
 
-      p.cvx *= 0.998;
-      p.cvy *= 0.998;
+      p.cvx *= 0.985;
+      p.cvy *= 0.985;
       p.cvr *= 0.995;
 
       const maxV = 0.6;
@@ -140,11 +141,11 @@ function FloatingPlaylistCard({
     if (!el) return;
 
     const onPointerDown = (e: PointerEvent) => {
-      // Don't drag if clicking the spotify button
       if ((e.target as HTMLElement).closest('a')) return;
 
       isDragging.current = true;
       dragStart.current = { px: e.clientX, py: e.clientY, cx: posRef.current.cx, cy: posRef.current.cy };
+      lastPointer.current = { x: e.clientX, y: e.clientY, t: performance.now() };
       el.setPointerCapture(e.pointerId);
       onBringToFront(card.pl.id);
       e.preventDefault();
@@ -159,14 +160,22 @@ function FloatingPlaylistCard({
       p.cy = dragStart.current.cy + dy;
       x.set(p.cx);
       y.set(p.cy);
+      lastPointer.current = { x: e.clientX, y: e.clientY, t: performance.now() };
     };
 
-    const onPointerUp = () => {
+    const onPointerUp = (e: PointerEvent) => {
       if (!isDragging.current) return;
       isDragging.current = false;
-      // Reset velocity so it doesn't jump
-      posRef.current.cvx = 0;
-      posRef.current.cvy = 0;
+
+      // Calculate throw velocity from last move
+      const dt = Math.max(1, performance.now() - lastPointer.current.t);
+      const vx = (e.clientX - lastPointer.current.x) / dt;
+      const vy = (e.clientY - lastPointer.current.y) / dt;
+
+      // Apply momentum - multiply for a nice throw feel
+      const momentum = 12;
+      posRef.current.cvx = vx * momentum;
+      posRef.current.cvy = vy * momentum;
     };
 
     el.addEventListener('pointerdown', onPointerDown);
@@ -377,7 +386,7 @@ export default function App() {
           color: 'rgba(255,255,255,0.12)',
           marginBottom: '8px',
         }}>
-          nase playlisty
+          naše playlisty
         </div>
         <h1 style={{
           fontSize: 'clamp(28px, 5vw, 48px)',
