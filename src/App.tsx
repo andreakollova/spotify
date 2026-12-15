@@ -214,43 +214,26 @@ function FloatingPlaylistCard({
         }}
       />
 
-      {/* Cover image */}
       <div style={{
-        position: 'absolute',
-        inset: 0,
-        borderRadius: '24px',
-        overflow: 'hidden',
+        height: '100%',
+        display: 'flex',
+        flexDirection: 'column',
+        justifyContent: 'space-between',
+        padding: card.width < 220 ? '24px' : '32px',
         pointerEvents: 'none',
       }}>
+        {/* Cover photo thumbnail */}
         <img
           src={card.pl.image}
           alt={card.pl.name}
           draggable={false}
           style={{
-            width: '100%',
-            height: '100%',
+            width: card.width < 220 ? '56px' : '64px',
+            height: card.width < 220 ? '56px' : '64px',
+            borderRadius: '16px',
             objectFit: 'cover',
-            opacity: 0.35,
           }}
         />
-        {/* Gradient overlay for text readability */}
-        <div style={{
-          position: 'absolute',
-          inset: 0,
-          background: 'linear-gradient(to top, rgba(0,0,0,0.85) 0%, rgba(0,0,0,0.2) 50%, rgba(0,0,0,0.1) 100%)',
-        }} />
-      </div>
-
-      <div style={{
-        height: '100%',
-        display: 'flex',
-        flexDirection: 'column',
-        justifyContent: 'flex-end',
-        padding: card.width < 220 ? '24px' : '32px',
-        pointerEvents: 'none',
-        position: 'relative',
-        zIndex: 1,
-      }}>
 
         {/* Text */}
         <div>
