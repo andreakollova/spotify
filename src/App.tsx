@@ -263,44 +263,40 @@ function FloatingPlaylistCard({
             fontSize: '13px',
             color: 'rgba(255,255,255,0.4)',
             lineHeight: 1.4,
-            marginBottom: '16px',
+            marginBottom: '36px',
           }}>
             {card.pl.subtitle}
           </p>
-
-          {/* Spotify button - only this opens the link */}
-          <a
-            href={card.pl.spotifyUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            onClick={(e) => {
-              e.stopPropagation();
-              onOpen(card.pl);
-            }}
-            style={{
-              display: 'inline-flex',
-              alignItems: 'center',
-              gap: '8px',
-              padding: '8px 14px',
-              borderRadius: '100px',
-              background: 'rgba(255,255,255,0.06)',
-              color: card.pl.color,
-              fontSize: '12px',
-              fontWeight: 600,
-              letterSpacing: '0.02em',
-              textDecoration: 'none',
-              pointerEvents: 'auto',
-              cursor: 'pointer',
-              transition: 'background 0.2s',
-            }}
-            onMouseEnter={(e) => e.currentTarget.style.background = 'rgba(255,255,255,0.12)'}
-            onMouseLeave={(e) => e.currentTarget.style.background = 'rgba(255,255,255,0.06)'}
-          >
-            <SpotifyIcon size={16} />
-            Play on Spotify
-          </a>
         </div>
       </div>
+
+      {/* Spotify button - positioned absolutely at bottom so it's outside pointerEvents:none */}
+      <a
+        href={card.pl.spotifyUrl}
+        target="_blank"
+        rel="noopener noreferrer"
+        style={{
+          position: 'absolute',
+          bottom: card.width < 220 ? '20px' : '28px',
+          left: card.width < 220 ? '20px' : '28px',
+          display: 'inline-flex',
+          alignItems: 'center',
+          gap: '8px',
+          padding: '8px 14px',
+          borderRadius: '100px',
+          background: 'rgba(255,255,255,0.06)',
+          color: card.pl.color,
+          fontSize: '12px',
+          fontWeight: 600,
+          letterSpacing: '0.02em',
+          textDecoration: 'none',
+          cursor: 'pointer',
+          zIndex: 10,
+        }}
+      >
+        <SpotifyIcon size={16} />
+        Play on Spotify
+      </a>
     </motion.div>
   );
 }
